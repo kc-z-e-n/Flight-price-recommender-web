@@ -40,57 +40,32 @@
         </div>
         <nav class="quick" aria-label="Sections">
           <a href="#how"><span aria-hidden="true">🧭</span> how it works</a>
-          <a href="#example"><span aria-hidden="true">💬</span> sample answer</a>
+          <a href="#why"><span aria-hidden="true">📉</span> why wait</a>
           <a href="#routes"><span aria-hidden="true">🗺️</span> routes</a>
           <a href="#faq"><span aria-hidden="true">❓</span> faq</a>
         </nav>
       </div>
 
-      <figure class="hero-art" aria-label="Illustration: a fare chart dipping to its lowest point, marked BUY">
-        <svg viewBox="0 0 480 400" role="img">
-          <defs>
-            <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#2aa3e8" stop-opacity=".35"/>
-              <stop offset="1" stop-color="#2aa3e8" stop-opacity="0"/>
-            </linearGradient>
-            <radialGradient id="glow">
-              <stop offset="0" stop-color="#ff5a6e" stop-opacity=".55"/>
-              <stop offset="1" stop-color="#ff5a6e" stop-opacity="0"/>
-            </radialGradient>
-          </defs>
-
-          <!-- flight path + plane -->
-          <path class="flight" d="M30 120 C 130 20, 260 30, 380 70" fill="none" stroke="#7cc6f2" stroke-width="2" stroke-dasharray="6 8"/>
-          <g transform="translate(372 52) rotate(18)">
-            <path d="M0 14 40 0 28 26l-7-8-21-4Z" fill="#e9f4fb"/>
-            <path d="m21 18 19-18" stroke="#071426" stroke-width="1.5"/>
-          </g>
-
-          <!-- chart card -->
-          <rect x="20" y="140" width="440" height="240" rx="22" fill="#0c2340" stroke="#1d3c5e"/>
-          <g stroke="#1d3c5e" stroke-dasharray="3 6">
-            <line x1="44" y1="200" x2="436" y2="200"/>
-            <line x1="44" y1="260" x2="436" y2="260"/>
-            <line x1="44" y1="320" x2="436" y2="320"/>
-          </g>
-          <path d="M44 238 L88 222 L132 252 L176 232 L220 280 L264 268 L308 318 L352 296 L396 250 L436 204 L436 356 L44 356Z" fill="url(#area)"/>
-          <polyline points="44,238 88,222 132,252 176,232 220,280 264,268 308,318 352,296 396,250 436,204" fill="none" stroke="#2aa3e8" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
-
-          <!-- today marker -->
-          <line x1="176" y1="164" x2="176" y2="356" stroke="#8fb3cf" stroke-dasharray="4 5"/>
-          <circle cx="176" cy="232" r="6" fill="#e9f4fb"/>
-          <rect x="132" y="160" width="88" height="28" rx="14" fill="#16304f"/>
-          <text x="176" y="179" text-anchor="middle" class="svg-label">Today $452</text>
-
-          <!-- lowest point -->
-          <circle cx="308" cy="318" r="34" fill="url(#glow)"/>
-          <circle cx="308" cy="318" r="8" fill="#ff5a6e"/>
-          <rect x="262" y="270" width="92" height="30" rx="15" fill="#ff5a6e"/>
-          <text x="308" y="290" text-anchor="middle" class="svg-label svg-label-strong">BUY $389</text>
-
-          <text x="44" y="374" class="svg-axis">120 days out</text>
-          <text x="436" y="374" text-anchor="end" class="svg-axis">departure</text>
-        </svg>
+      <figure class="hero-chat">
+        <div class="chat" role="group" aria-label="Example Telegram conversation">
+          <div class="bubble me"><code>/check SIN NRT 2027-03-15</code></div>
+          <div class="bubble bot">
+            <strong>✈️ SIN → NRT · 15 Mar 2027</strong><br>
+            Today: <b>S$452</b><br>
+            Recommendation: ❌ <b>WAIT</b><br>
+            62% chance of a ≥5% drop before departure<br>
+            31% chance within the next 7 days
+          </div>
+          <div class="bubble me"><code>/check SIN BKK 2027-01-10</code></div>
+          <div class="bubble bot">
+            <strong>✈️ SIN → BKK · 10 Jan 2027</strong><br>
+            Today: <b>S$148</b><br>
+            Recommendation: ✅ <b>BUY</b><br>
+            12% chance of a ≥5% drop before departure<br>
+            4% chance within the next 7 days
+          </div>
+        </div>
+        <figcaption class="note">Example messages — numbers are illustrative, not real results.</figcaption>
       </figure>
     </section>
 
@@ -115,22 +90,59 @@
       </ol>
     </section>
 
-    <section id="example" class="section wrap split">
+    <section id="why" class="section wrap split">
       <div>
-        <h2>What you get back</h2>
-        <p class="muted">A buy-or-wait call, plus two numbers behind it: the chance the fare drops at least 5% before you fly, and the chance it drops within the next 7 days.</p>
-        <p class="note">Example message — numbers are illustrative, not real results.</p>
+        <h2>Why waiting can pay</h2>
+        <p class="muted">Fares rise and dip before departure. If a meaningful dip is likely, waiting saves money; if not, buying now avoids paying more later.</p>
+        <p class="muted">So every answer comes with two numbers: the chance the fare drops at least 5% before you fly, and the chance it drops within the next 7 days.</p>
+        <p class="note">Illustration — not real fare data.</p>
       </div>
-      <div class="chat" role="group" aria-label="Example Telegram conversation">
-        <div class="bubble me"><code>/check SIN NRT 2027-03-15</code></div>
-        <div class="bubble bot">
-          <strong>✈️ SIN → NRT · 15 Mar 2027</strong><br>
-          Today: <b>S$452</b><br>
-          Recommendation: ❌ <b>WAIT</b><br>
-          62% chance of a ≥5% drop before departure<br>
-          31% chance within the next 7 days
-        </div>
-      </div>
+        <figure class="chart-art" aria-label="Illustration: a fare chart dipping to its lowest point, marked BUY">
+          <svg viewBox="0 0 480 400" role="img">
+            <defs>
+              <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#2aa3e8" stop-opacity=".35"/>
+                <stop offset="1" stop-color="#2aa3e8" stop-opacity="0"/>
+              </linearGradient>
+              <radialGradient id="glow">
+                <stop offset="0" stop-color="#ff5a6e" stop-opacity=".55"/>
+                <stop offset="1" stop-color="#ff5a6e" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+
+            <!-- flight path + plane -->
+            <path class="flight" d="M30 120 C 130 20, 260 30, 380 70" fill="none" stroke="#7cc6f2" stroke-width="2" stroke-dasharray="6 8"/>
+            <g transform="translate(372 52) rotate(18)">
+              <path d="M0 14 40 0 28 26l-7-8-21-4Z" fill="#e9f4fb"/>
+              <path d="m21 18 19-18" stroke="#071426" stroke-width="1.5"/>
+            </g>
+
+            <!-- chart card -->
+            <rect x="20" y="140" width="440" height="240" rx="22" fill="#0c2340" stroke="#1d3c5e"/>
+            <g stroke="#1d3c5e" stroke-dasharray="3 6">
+              <line x1="44" y1="200" x2="436" y2="200"/>
+              <line x1="44" y1="260" x2="436" y2="260"/>
+              <line x1="44" y1="320" x2="436" y2="320"/>
+            </g>
+            <path d="M44 238 L88 222 L132 252 L176 232 L220 280 L264 268 L308 318 L352 296 L396 250 L436 204 L436 356 L44 356Z" fill="url(#area)"/>
+            <polyline points="44,238 88,222 132,252 176,232 220,280 264,268 308,318 352,296 396,250 436,204" fill="none" stroke="#2aa3e8" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+
+            <!-- today marker -->
+            <line x1="176" y1="164" x2="176" y2="356" stroke="#8fb3cf" stroke-dasharray="4 5"/>
+            <circle cx="176" cy="232" r="6" fill="#e9f4fb"/>
+            <rect x="132" y="160" width="88" height="28" rx="14" fill="#16304f"/>
+            <text x="176" y="179" text-anchor="middle" class="svg-label">Today $452</text>
+
+            <!-- lowest point -->
+            <circle cx="308" cy="318" r="34" fill="url(#glow)"/>
+            <circle cx="308" cy="318" r="8" fill="#ff5a6e"/>
+            <rect x="262" y="270" width="92" height="30" rx="15" fill="#ff5a6e"/>
+            <text x="308" y="290" text-anchor="middle" class="svg-label svg-label-strong">BUY $389</text>
+
+            <text x="44" y="374" class="svg-axis">120 days out</text>
+            <text x="436" y="374" text-anchor="end" class="svg-axis">departure</text>
+          </svg>
+        </figure>
     </section>
 
     <section id="routes" class="section wrap">

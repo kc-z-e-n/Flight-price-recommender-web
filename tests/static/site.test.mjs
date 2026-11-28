@@ -42,10 +42,11 @@ test("TELEGRAM_BOT is empty or a valid Telegram bot username", () => {
   if (name) assert.match(name, /^[A-Za-z][A-Za-z0-9_]{3,30}[Bb][Oo][Tt]$/, `invalid bot username: ${name}`);
 });
 
-test("example message matches the bot's format", () => {
+test("example messages match the bot's format (one WAIT, one BUY)", () => {
   // Keep in sync with formatPrediction() in the bot repo.
   for (const line of [
     "Recommendation: ❌ <b>WAIT</b>",
+    "Recommendation: ✅ <b>BUY</b>",
     "chance of a ≥5% drop before departure",
     "chance within the next 7 days",
   ]) {

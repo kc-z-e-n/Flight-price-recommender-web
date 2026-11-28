@@ -103,8 +103,10 @@ h1 { font-weight: 800; font-size: clamp(40px, 6.4vw, 76px); line-height: 1.02; m
 .quick a { text-decoration: none; }
 .quick a:hover { color: var(--text); }
 
-.hero-art { margin: 0; }
-.hero-art svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 30px 60px rgba(0, 0, 0, .45)); }
+.hero-chat { margin: 0; }
+.hero-chat .note { margin: 10px 4px 0; }
+.chart-art { margin: 0; }
+.chart-art svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 30px 60px rgba(0, 0, 0, .45)); }
 .svg-label { font: 600 13px Inter, sans-serif; fill: var(--text); }
 .svg-label-strong { font-weight: 700; fill: #fff; letter-spacing: .04em; }
 .svg-axis { font: 500 11px Inter, sans-serif; fill: #6f8ba5; }
@@ -157,7 +159,7 @@ details p { color: var(--muted); margin: 10px 0 0; }
 /* responsive */
 @media (max-width: 860px) {
   .hero { grid-template-columns: 1fr; gap: 32px; padding: 32px 0 48px; }
-  .hero-art { order: -1; max-width: 520px; }
+  .chart-art { max-width: 520px; }
   .steps, .split { grid-template-columns: 1fr; }
   .split { gap: 24px; }
 }

@@ -48,7 +48,7 @@ test("bot buttons link to Telegram once TELEGRAM_BOT is set", async ({ page }) =
 
 test("quick links scroll to their sections", async ({ page }) => {
   await page.goto("/");
-  for (const id of ["how", "example", "routes", "faq"]) {
+  for (const id of ["how", "why", "routes", "faq"]) {
     await page.locator(`.quick a[href="#${id}"]`).click();
     await expect(page.locator(`#${id}`)).toBeInViewport();
   }
