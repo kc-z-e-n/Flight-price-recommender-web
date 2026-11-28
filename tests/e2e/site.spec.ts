@@ -42,7 +42,7 @@ test("bot buttons say 'Coming soon' while no bot is configured", async ({ page }
   await expect(page.locator(".web-alt").first()).toBeHidden();
 });
 
-test("bot buttons link to Telegram once TELEGRAM_BOT is set", async ({ page }) => {
+test("bot buttons link to Telegram once TELEGRAM_BOT is set", async ({ page }, testInfo) => {
   await withBot(page, "SomeTestBot");
   await page.goto("/");
   for (const link of await page.locator(".js-bot-link").all()) {
@@ -54,9 +54,11 @@ test("bot buttons link to Telegram once TELEGRAM_BOT is set", async ({ page }) =
   const web = page.locator(".js-bot-web");
   await expect(web).toHaveCount(2);
   for (const link of await web.all()) {
-    await expect(link).toBeVisible();
     await expect(link).toHaveAttribute("href", "https://web.telegram.org/k/#@SomeTestBot");
     await expect(link).toHaveAttribute("rel", "noopener");
+    // Shown on computers only; phones/tablets (touch) have the Telegram app.
+    if (testInfo.project.name === "mobile") await expect(link).toBeHidden();
+    else await expect(link).toBeVisible();
   }
 });
 
@@ -65,7 +67,8 @@ test("live config links to @XaeroflyBot", async ({ page }) => {
   await expect(page.locator(".btn.js-bot-link").first()).toHaveAttribute("href", "https://t.me/XaeroflyBot?start=web");
 });
 
-test("quick links scroll to their sections", async ({ page }) => {
+test("quick links scroll to their sections", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name === "mobile", "quick links are hidden on phones");
   await page.goto("/");
   for (const id of ["how", "why", "routes", "faq"]) {
     await page.locator(`.quick a[href="#${id}"]`).click();
