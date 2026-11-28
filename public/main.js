@@ -1,6 +1,6 @@
 // Set this to the bot's Telegram username (without @) once it exists, e.g. "XaeroflyBot".
 // While empty, the bot buttons show "Coming soon" and scroll to "How it works".
-const TELEGRAM_BOT = "";
+const TELEGRAM_BOT = "XaeroflyBot";
 
 document.querySelectorAll(".js-bot-link").forEach((el) => {
   if (TELEGRAM_BOT) {
