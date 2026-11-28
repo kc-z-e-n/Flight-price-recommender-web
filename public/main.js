@@ -13,4 +13,13 @@ document.querySelectorAll(".js-bot-link").forEach((el) => {
   }
 });
 
+// t.me only offers the installed Telegram app (tg:// link) on desktop, so also offer Telegram Web.
+document.querySelectorAll(".js-bot-web").forEach((el) => {
+  if (!TELEGRAM_BOT) return;
+  el.href = `https://web.telegram.org/k/#@${TELEGRAM_BOT}`;
+  el.target = "_blank";
+  el.rel = "noopener";
+  el.closest(".web-alt")?.removeAttribute("hidden");
+});
+
 document.getElementById("year").textContent = new Date().getFullYear();
