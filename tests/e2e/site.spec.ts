@@ -1,0 +1,62 @@
+import { expect, test } from "@playwright/test";
+
+test("loads with no console errors or failed requests", async ({ page, baseURL }) => {
+  const problems: string[] = [];
+  // Only our own files — a third-party outage (e.g. Google Fonts) shouldn't fail the build.
+  const own = (url: string) => url.startsWith(baseURL!);
+  page.on("console", (m) => m.type() === "error" && problems.push(`console: ${m.text()}`));
+  page.on("pageerror", (e) => problems.push(`pageerror: ${e.message}`));
+  page.on("requestfailed", (r) => own(r.url()) && problems.push(`failed: ${r.url()}`));
+  page.on("response", (r) => own(r.url()) && r.status() >= 400 && problems.push(`${r.status()}: ${r.url()}`));
+
+  await page.goto("/");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/book now\s*or wait\?/i);
+  await page.waitForLoadState("networkidle");
+  expect(problems).toEqual([]);
+});
+
+test("no horizontal scrolling", async ({ page }) => {
+  await page.goto("/");
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  expect(overflow).toBeLessThanOrEqual(0);
+});
+
+test("bot buttons say 'Coming soon' while no bot is configured", async ({ page }) => {
+  await page.goto("/");
+  const ctas = page.locator(".btn.js-bot-link");
+  await expect(ctas).toHaveCount(2);
+  for (const cta of await ctas.all()) {
+    await expect(cta).toHaveText("Coming soon");
+    await expect(cta).toHaveAttribute("href", "#how");
+  }
+});
+
+test("bot buttons link to Telegram once TELEGRAM_BOT is set", async ({ page }) => {
+  // Serve main.js with a bot username filled in.
+  await page.route("**/main.js", async (route) => {
+    const res = await route.fetch();
+    const body = (await res.text()).replace('const TELEGRAM_BOT = "";', 'const TELEGRAM_BOT = "XaeroflyBot";');
+    await route.fulfill({ response: res, body });
+  });
+  await page.goto("/");
+  for (const link of await page.locator(".js-bot-link").all()) {
+    await expect(link).toHaveAttribute("href", "https://t.me/XaeroflyBot?start=web");
+    await expect(link).toHaveAttribute("rel", "noopener");
+  }
+  await expect(page.locator(".btn.js-bot-link").first()).not.toHaveText("Coming soon");
+});
+
+test("quick links scroll to their sections", async ({ page }) => {
+  await page.goto("/");
+  for (const id of ["how", "example", "routes", "faq"]) {
+    await page.locator(`.quick a[href="#${id}"]`).click();
+    await expect(page.locator(`#${id}`)).toBeInViewport();
+  }
+});
+
+test("FAQ items expand", async ({ page }) => {
+  await page.goto("/");
+  const first = page.locator("details").first();
+  await first.locator("summary").click();
+  await expect(first).toHaveAttribute("open", "");
+});

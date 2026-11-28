@@ -1,0 +1,16 @@
+{
+  "name": "xaerofly-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "serve": "python3 -m http.server 4173 -d public",
+    "lint:html": "html-validate public",
+    "test:static": "node --test tests/static/*.test.mjs",
+    "test:e2e": "playwright test",
+    "test": "npm run lint:html && npm run test:static && npm run test:e2e"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "html-validate": "11.21.1"
+  }
+}
