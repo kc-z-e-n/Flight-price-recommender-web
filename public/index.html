@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Xaerofly — flight fare alerts on Telegram</title>
-  <meta name="description" content="A Telegram bot that watches your flight from Singapore and tells you each day whether the fare is likely to drop — book now, or wait.">
+  <title>Xaerofly — buy now or wait? Flight fare predictions on Telegram</title>
+  <meta name="description" content="Ask a Telegram bot about your flight from Singapore and get a clear answer: book now, or wait for a lower fare.">
   <meta name="theme-color" content="#071426">
-  <meta property="og:title" content="Xaerofly — flight fare alerts on Telegram">
+  <meta property="og:title" content="Xaerofly — buy now or wait? Flight fare predictions on Telegram">
   <meta property="og:description" content="Know whether your fare is likely to drop before you book.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,16 +31,16 @@
   <main id="top">
     <section class="hero wrap">
       <div class="hero-copy">
-        <p class="eyebrow">Flight fare alerts from Singapore</p>
+        <p class="eyebrow">Flight fare predictions from Singapore</p>
         <h1>Book now<br>or wait?</h1>
-        <p class="lede">Tell the bot your route and departure date. It checks the fare every day and messages you when it's time to buy — or when waiting is likely to save you money.</p>
+        <p class="lede">Send the bot your route and departure date. It tells you whether to buy now or wait — and how likely the fare is to drop.</p>
         <div class="cta-row">
           <a class="btn btn-primary js-bot-link" href="#how" data-label="Try the bot">Try the bot</a>
           <a class="btn btn-ghost" href="#how">How it works</a>
         </div>
         <nav class="quick" aria-label="Sections">
           <a href="#how"><span aria-hidden="true">🧭</span> how it works</a>
-          <a href="#example"><span aria-hidden="true">💬</span> sample alert</a>
+          <a href="#example"><span aria-hidden="true">💬</span> sample answer</a>
           <a href="#routes"><span aria-hidden="true">🗺️</span> routes</a>
           <a href="#faq"><span aria-hidden="true">❓</span> faq</a>
         </nav>
@@ -99,43 +99,36 @@
       <ol class="steps">
         <li>
           <span class="step-n">1</span>
-          <h3>Watch a flight</h3>
-          <p>Send <code>/watch SIN NRT 2027-03-15</code>. One-way, economy, departing 7–120 days from now.</p>
+          <h3>Ask about a flight</h3>
+          <p>Send <code>/check SIN NRT 2027-03-15</code>. One-way, economy, departing 7–120 days from now.</p>
         </li>
         <li>
           <span class="step-n">2</span>
-          <h3>We check every day</h3>
-          <p>Each morning the fare is checked and scored by a model trained on how fares on that route have moved before.</p>
+          <h3>Fares are scored daily</h3>
+          <p>Every morning each route and date is scored by a model trained on how fares on that route have moved before.</p>
         </li>
         <li>
           <span class="step-n">3</span>
           <h3>Get a clear call</h3>
-          <p><strong>WAIT</strong> while a meaningful drop looks likely; <strong>BUY</strong> when it doesn't — or when departure is getting close.</p>
+          <p><strong>WAIT</strong> if a meaningful drop looks likely; <strong>BUY</strong> if it doesn't.</p>
         </li>
       </ol>
     </section>
 
     <section id="example" class="section wrap split">
       <div>
-        <h2>What an alert looks like</h2>
-        <p class="muted">Two numbers drive every recommendation: the chance the fare drops at least 5% before you fly, and the chance it drops within the next 7 days.</p>
-        <p class="note">Example messages — numbers are illustrative, not real results.</p>
+        <h2>What you get back</h2>
+        <p class="muted">A buy-or-wait call, plus two numbers behind it: the chance the fare drops at least 5% before you fly, and the chance it drops within the next 7 days.</p>
+        <p class="note">Example message — numbers are illustrative, not real results.</p>
       </div>
       <div class="chat" role="group" aria-label="Example Telegram conversation">
-        <div class="bubble me"><code>/watch SIN NRT 2027-03-15</code></div>
+        <div class="bubble me"><code>/check SIN NRT 2027-03-15</code></div>
         <div class="bubble bot">
           <strong>✈️ SIN → NRT · 15 Mar 2027</strong><br>
           Today: <b>S$452</b><br>
           Recommendation: <span class="tag wait">WAIT</span><br>
           62% chance of a ≥5% drop before departure<br>
-          31% chance within the next 7 days<br>
-          <span class="bubble-meta">I'll check again tomorrow.</span>
-        </div>
-        <div class="bubble bot">
-          <strong>🔔 SIN → NRT · 15 Mar 2027</strong><br>
-          Now: <b>S$389</b> (−14%)<br>
-          Recommendation: <span class="tag buy">BUY</span><br>
-          Further drop chance is down to 18%.
+          31% chance within the next 7 days
         </div>
       </div>
     </section>
