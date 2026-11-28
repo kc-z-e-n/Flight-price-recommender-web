@@ -21,7 +21,17 @@ test("no horizontal scrolling", async ({ page }) => {
   expect(overflow).toBeLessThanOrEqual(0);
 });
 
+/** Serve main.js with TELEGRAM_BOT set to `bot`, so tests don't depend on the committed value. */
+async function withBot(page: import("@playwright/test").Page, bot: string) {
+  await page.route("**/main.js", async (route) => {
+    const res = await route.fetch();
+    const body = (await res.text()).replace(/const TELEGRAM_BOT = "[^"]*";/, `const TELEGRAM_BOT = "${bot}";`);
+    await route.fulfill({ response: res, body });
+  });
+}
+
 test("bot buttons say 'Coming soon' while no bot is configured", async ({ page }) => {
+  await withBot(page, "");
   await page.goto("/");
   const ctas = page.locator(".btn.js-bot-link");
   await expect(ctas).toHaveCount(2);
@@ -32,18 +42,18 @@ test("bot buttons say 'Coming soon' while no bot is configured", async ({ page }
 });
 
 test("bot buttons link to Telegram once TELEGRAM_BOT is set", async ({ page }) => {
-  // Serve main.js with a bot username filled in.
-  await page.route("**/main.js", async (route) => {
-    const res = await route.fetch();
-    const body = (await res.text()).replace('const TELEGRAM_BOT = "";', 'const TELEGRAM_BOT = "XaeroflyBot";');
-    await route.fulfill({ response: res, body });
-  });
+  await withBot(page, "SomeTestBot");
   await page.goto("/");
   for (const link of await page.locator(".js-bot-link").all()) {
-    await expect(link).toHaveAttribute("href", "https://t.me/XaeroflyBot?start=web");
+    await expect(link).toHaveAttribute("href", "https://t.me/SomeTestBot?start=web");
     await expect(link).toHaveAttribute("rel", "noopener");
   }
   await expect(page.locator(".btn.js-bot-link").first()).not.toHaveText("Coming soon");
+});
+
+test("live config links to @XaeroflyBot", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator(".btn.js-bot-link").first()).toHaveAttribute("href", "https://t.me/XaeroflyBot?start=web");
 });
 
 test("quick links scroll to their sections", async ({ page }) => {
