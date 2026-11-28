@@ -85,6 +85,9 @@ h1, h2 { font-family: Montserrat, Inter, sans-serif; text-transform: uppercase; 
 h1 { font-weight: 800; font-size: clamp(40px, 6.4vw, 76px); line-height: 1.02; margin: 0 0 20px; }
 .lede { color: var(--muted); font-size: 18px; max-width: 34em; margin: 0 0 32px; }
 .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 36px; }
+.web-alt { margin: -22px 0 32px; font-size: 14px; color: var(--muted); }
+.web-alt a { color: var(--tg); }
+.cta-final .web-alt { margin: 16px 0 0; }
 
 .btn {
   display: inline-flex; align-items: center; justify-content: center;

@@ -39,6 +39,7 @@ test("bot buttons say 'Coming soon' while no bot is configured", async ({ page }
     await expect(cta).toHaveText("Coming soon");
     await expect(cta).toHaveAttribute("href", "#how");
   }
+  await expect(page.locator(".web-alt").first()).toBeHidden();
 });
 
 test("bot buttons link to Telegram once TELEGRAM_BOT is set", async ({ page }) => {
@@ -49,6 +50,14 @@ test("bot buttons link to Telegram once TELEGRAM_BOT is set", async ({ page }) =
     await expect(link).toHaveAttribute("rel", "noopener");
   }
   await expect(page.locator(".btn.js-bot-link").first()).not.toHaveText("Coming soon");
+  // Desktop fallback: t.me only opens the installed app, so Telegram Web is offered too.
+  const web = page.locator(".js-bot-web");
+  await expect(web).toHaveCount(2);
+  for (const link of await web.all()) {
+    await expect(link).toBeVisible();
+    await expect(link).toHaveAttribute("href", "https://web.telegram.org/k/#@SomeTestBot");
+    await expect(link).toHaveAttribute("rel", "noopener");
+  }
 });
 
 test("live config links to @XaeroflyBot", async ({ page }) => {
