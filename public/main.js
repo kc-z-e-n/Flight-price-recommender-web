@@ -1,4 +1,4 @@
-// Set this to the bot's Telegram username (without @) once it exists, e.g. "WingItBot".
+// Set this to the bot's Telegram username (without @) once it exists, e.g. "XaeroflyBot".
 // While empty, the bot buttons show "Coming soon" and scroll to "How it works".
 const TELEGRAM_BOT = "";
 
