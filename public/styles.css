@@ -137,9 +137,6 @@ h3 { font-size: 18px; margin: 12px 0 6px; }
 .bubble.me code { background: transparent; padding: 0; }
 .bubble.bot { align-self: flex-start; background: #182533; border-bottom-left-radius: 6px; }
 .bubble-meta { color: var(--muted); font-size: 13px; }
-.tag { display: inline-block; padding: 0 10px; border-radius: 999px; font-weight: 700; font-size: 13px; letter-spacing: .05em; }
-.tag.wait { background: rgba(42, 163, 232, .2); color: #7cc6f2; }
-.tag.buy { background: rgba(255, 90, 110, .2); color: #ff8f9c; }
 
 .routes { list-style: none; padding: 0; margin: 24px 0 8px; display: flex; flex-wrap: wrap; gap: 10px; }
 .routes li { padding: 10px 18px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); font-weight: 600; font-size: 15px; }
